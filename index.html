@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE FUTURE IS YOURS — Thuyết trình Ngữ văn Lớp 11</title>
+  <meta name="description" content="Thuyết trình Ngữ văn 11 tương tác 3D: Học đại học có phải là con đường duy nhất để kiến tạo tương lai?" />
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Project Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animation.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <!-- Local Vendor Libraries -->
+  <script src="assets/vendor/three.min.js" defer></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/Flip.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/vendor/lucide.min.js" defer></script>
+
+  <!-- Application Scripts -->
+  <script src="js/three-scene.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/interactions.js" defer></script>
+  <script src="js/presentation.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body class="theme-dark mode-exploration">
+  <a href="#presentation-stage" class="skip-link">Đi tới nội dung chính</a>
+
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="top-progress-fill"></div>
+  </div>
+
+  <!-- Shared 3D WebGL Stage -->
+  <div id="webgl-stage" aria-hidden="true">
+    <canvas id="webgl-canvas"></canvas>
+    <div class="webgl-fallback" id="webgl-fallback">
+      <div class="card-dark" style="padding: 1.5rem 2rem; text-align: center; max-width: 440px;">
+        <p class="eyebrow">3D Fallback Mode</p>
+        <p>Thiết bị không hỗ trợ WebGL. Trình chiếu đang chạy ở chế độ đồ họa CSS 3D nhẹ.</p>
+      </div>
+    </div>
+  </div>
+  <div class="ambient-grain" aria-hidden="true"></div>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+  <div class="dof-transition-veil" aria-hidden="true"></div>
+
+  <!-- Top Editorial HUD -->
+  <header class="top-hud" role="banner">
+    <a href="#scene-01" class="brand-mark" data-goto-scene="0" aria-label="Về phân cảnh mở đầu">
+      <span class="brand-dot"></span>
+      <span>
+        <span class="brand-title">THE FUTURE IS YOURS</span><br />
+        <span class="brand-sub">Thuyết trình Ngữ văn · Lớp 11</span>
+      </span>
+    </a>
+
+    <div class="hud-center">
+      <div class="mode-switch" role="group" aria-label="Chế độ xem">
+        <button type="button" class="mode-btn is-active" id="btn-mode-explore" data-mode="exploration">
+          <i data-lucide="compass"></i>
+          <span>Khám Phá</span>
+        </button>
+        <button type="button" class="mode-btn" id="btn-mode-present" data-mode="presentation">
+          <i data-lucide="presentation"></i>
+          <span>Thuyết Trình</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <button type="button" class="hud-btn" id="btn-chapter-menu" aria-haspopup="dialog" aria-expanded="false" title="Mở mục lục 9 phân cảnh">
+        <i data-lucide="layers"></i>
+        <span class="btn-label">Mục lục</span>
+      </button>
+      <button type="button" class="hud-btn" id="btn-notes-toggle" aria-expanded="false" title="Mở lời thoại thuyết trình (Phím N)">
+        <i data-lucide="file-text"></i>
+        <span class="btn-label">Notes</span>
+      </button>
+      <button type="button" class="hud-btn" id="btn-audio-toggle" aria-pressed="false" title="Bật/tắt âm thanh nền (Mặc định tắt)">
+        <i data-lucide="volume-x" id="audio-icon"></i>
+        <span class="btn-label" id="audio-label">Âm thanh: Tắt</span>
+      </button>
+      <button type="button" class="hud-btn" id="btn-fullscreen" title="Toàn màn hình (Phím F)">
+        <i data-lucide="maximize-2" id="fullscreen-icon"></i>
+        <span class="btn-label">Fullscreen</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Chapter Menu Modal -->
+  <div class="chapter-overlay" id="chapter-overlay" role="dialog" aria-modal="true" aria-labelledby="chapter-dialog-title">
+    <div class="chapter-panel">
+      <div class="chapter-header">
+        <div>
+          <p class="chapter-kicker">Cấu trúc bài nói · 10–15 phút</p>
+          <h2 class="chapter-title" id="chapter-dialog-title">Chín Phân Cảnh Khám Phá Tương Lai</h2>
+        </div>
+        <button type="button" class="hud-btn" id="btn-chapter-close" aria-label="Đóng mục lục">
+          <i data-lucide="x"></i>
+          <span>Đóng</span>
+        </button>
+      </div>
+      <div class="chapter-grid" id="chapter-grid"></div>
+    </div>
+  </div>
+
+  <!-- Presenter Notes Drawer -->
+  <aside class="notes-drawer" id="notes-drawer" aria-label="Ghi chú thuyết trình">
+    <div class="notes-header">
+      <div>
+        <span class="notes-badge" id="notes-scene-badge">SCENE 01 / 09</span>
+        <h3 id="notes-scene-title" style="font-family: var(--font-display); font-size: 1.4rem; margin-top: 0.25rem;">The Question</h3>
+      </div>
+      <button type="button" class="hud-btn" id="btn-notes-close" aria-label="Đóng ghi chú">
+        <i data-lucide="panel-right-close"></i>
+      </button>
+    </div>
+    <div class="notes-timer-bar">
+      <div>
+        <span style="opacity: 0.72;">Thời lượng gợi ý:</span>
+        <strong id="notes-pacing-cue" style="color: var(--burnt-orange); margin-left: 0.35rem;">1:00</strong>
+      </div>
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <span class="notes-timer-value" id="presenter-timer">00:00</span>
+        <button type="button" class="hud-btn" id="btn-timer-toggle" style="padding: 0.25rem 0.6rem; font-size: 0.72rem;">Bắt đầu</button>
+        <button type="button" class="hud-btn" id="btn-timer-reset" style="padding: 0.25rem 0.55rem; font-size: 0.72rem;" title="Đặt lại đồng hồ">↺</button>
+      </div>
+    </div>
+    <div class="notes-body">
+      <div>
+        <p style="font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; color: var(--champagne); text-transform: uppercase; margin-bottom: 0.45rem;">Lời nói gợi ý (Góc nhìn học sinh lớp 11)</p>
+        <p class="notes-script" id="notes-script-content"></p>
+      </div>
+      <div class="notes-cue-box" id="notes-interaction-cue"></div>
+    </div>
+    <div class="notes-footer">
+      <span>Phím tắt: ← / → / Space chuyển cảnh</span>
+      <span>F: Fullscreen · N: Notes</span>
+    </div>
+  </aside>
+
+  <!-- Bottom Slide Control Dock -->
+  <nav class="bottom-dock" aria-label="Điều hướng phân cảnh">
+    <button type="button" class="dock-nav-btn" id="btn-prev-scene" aria-label="Phân cảnh trước">
+      <i data-lucide="arrow-left"></i>
+    </button>
+
+    <div class="dock-meta">
+      <span class="scene-counter" id="scene-counter">01 / 09</span>
+      <span class="dock-divider" aria-hidden="true"></span>
+      <span class="scene-name-pill" id="scene-name-pill">The Question</span>
+    </div>
+
+    <div class="dock-dots" id="dock-dots" aria-label="Chọn nhanh phân cảnh"></div>
+
+    <button type="button" class="dock-nav-btn" id="btn-next-scene" aria-label="Phân cảnh tiếp theo">
+      <i data-lucide="arrow-right"></i>
+    </button>
+  </nav>
+
+  <!-- ======================================================================
+       MAIN 9-SCENE STAGE
+       ====================================================================== -->
+  <main id="presentation-stage">
+
+    <!-- SCENE 01 – THE QUESTION -->
+    <section class="scene scene--dark" id="scene-01" data-scene-index="0" data-theme="dark" data-title="The Question">
+      <div class="scene-inner">
+        <div class="s1-layout">
+          <div class="s1-title-backdrop">
+            <p class="s1-hero-brand anim-s1-kicker">THE FUTURE IS YOURS.</p>
+            <h1 class="display-xl">
+              <span class="text-mask-line"><span class="text-mask-inner anim-s1-line">HỌC ĐẠI HỌC</span></span>
+              <span class="text-mask-line"><span class="text-mask-inner anim-s1-line">CÓ PHẢI LÀ</span></span>
+              <span class="text-mask-line"><span class="text-mask-inner anim-s1-line" style="color: var(--champagne);">CON ĐƯỜNG DUY NHẤT</span></span>
+              <span class="text-mask-line"><span class="text-mask-inner anim-s1-line">ĐỂ KIẾN TẠO TƯƠNG LAI?</span></span>
+            </h1>
+            <p class="s1-question anim-s1-sub">
+              Chỉ còn hơn một năm nữa là rời ghế THPT — tụi mình đang đứng trước ngã rẽ lớn nhất của tuổi trẻ.
+            </p>
+            <div class="scroll-cue exploration-only">
+              <span class="scroll-cue__line"></span>
+              <span>Cuộn chuột hoặc nhấn Space để đi tiếp</span>
+            </div>
+          </div>
+
+          <aside class="card-dark s1-aside tilt-3d anim-s1-card">
+            <div class="s1-aside-meta">
+              <span>NGỮ VĂN 11 · NGHỊ LUẬN XÃ HỘI</span>
+              <span>01 / 09</span>
+            </div>
+            <p class="card-lead">
+              Một góc nhìn thẳng thắn của học sinh lớp 11 về tấm bằng đại học, các lối đi khác và trách nhiệm với tương lai chính mình.
+            </p>
+            <div>
+              <button type="button" class="btn-primary" data-goto-scene="1">
+                <span>Bắt đầu hành trình</span>
+                <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 02 – THE PRESSURE -->
+    <section class="scene scene--dark scene--dark-backdrop" id="scene-02" data-scene-index="1" data-theme="dark" data-title="The Pressure">
+      <div class="morph-aura" style="top: 14%; right: 8%;"></div>
+      <div class="scene-inner">
+        <div class="s2-stage">
+          <div>
+            <p class="eyebrow">Phân cảnh 02 · Nỗi trăn trở tuổi 16</p>
+            <h2 class="display-lg anim-s2-title">Những câu nói quen thuộc quanh tụi mình</h2>
+            <p class="lead-copy" style="margin-top: 1rem; color: rgba(245, 235, 221, 0.9);">
+              Từ lớp 11, chuyện chọn trường, chọn khối thi bắt đầu xuất hiện trong từng bữa cơm gia đình.
+            </p>
+
+            <div class="s2-core-question" id="s2-core-question">
+              <p style="font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.14em; color: var(--champagne); text-transform: uppercase;">Câu hỏi dành cho chính mình</p>
+              <p class="display-md" style="margin-top: 0.4rem; color: var(--warm-white);">
+                “Đây là ước mơ của bạn hay kỳ vọng của người khác?”
+              </p>
+            </div>
+
+            <div style="margin-top: 1.4rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+              <button type="button" class="btn-primary" id="btn-s2-dissolve">
+                <i data-lucide="sparkles"></i>
+                <span>Gạt bỏ tạp âm kỳ vọng</span>
+              </button>
+              <button type="button" class="btn-outline-light" id="btn-s2-restore">
+                <i data-lucide="rotate-ccw"></i>
+                <span>Hiện lại áp lực</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="s2-quotes-cluster" id="s2-quotes-cluster">
+            <article class="pressure-quote tilt-3d" tabindex="0">
+              <div class="pressure-quote__tag">Nỗi sợ định kiến</div>
+              <p class="pressure-quote__text">“Không vào đại học thì làm gì?”</p>
+            </article>
+
+            <article class="pressure-quote tilt-3d" tabindex="0">
+              <div class="pressure-quote__tag">Quan niệm cũ</div>
+              <p class="pressure-quote__text">“Phải có bằng cấp mới thành công.”</p>
+            </article>
+
+            <article class="pressure-quote tilt-3d" tabindex="0">
+              <div class="pressure-quote__tag">Áp lực gia đình</div>
+              <p class="pressure-quote__text">“Bố mẹ đã kỳ vọng rất nhiều.”</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 03 – TWO DIFFERENT LIVES -->
+    <section class="scene scene--light scene--light-backdrop" id="scene-03" data-scene-index="2" data-theme="light" data-title="Two Different Lives">
+      <div class="scene-inner">
+        <div class="s3-wrapper">
+          <div class="s3-top-bar">
+            <div>
+              <p class="eyebrow">Phân cảnh 03 · Hai hướng đi song song</p>
+              <h2 class="display-lg">Hai thế giới, hai cách trưởng thành</h2>
+              <p class="s3-helper-note">Chọn <strong>Tách 2 thế giới</strong> để xem từng môi trường, hoặc <strong>Hợp nhất</strong> để thấy điểm giao thoa.</p>
+            </div>
+            <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+              <button type="button" class="btn-outline-dark is-active" id="btn-s3-split">Tách 2 thế giới</button>
+              <button type="button" class="btn-primary" id="btn-s3-merge">
+                <i data-lucide="combine"></i>
+                <span>Hợp nhất 2 thế giới</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Split View: 2 Distinct Worlds -->
+          <div class="s3-split-grid" id="s3-split-grid">
+            <article class="world-card world-card--a tilt-3d is-selected" id="world-card-a" tabindex="0">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="eyebrow" style="margin-bottom: 0;">WORLD A · ĐẠI HỌC</span>
+                <span class="world-tag">Học thuật</span>
+              </div>
+              <h3 class="display-md">Giảng đường & nghiên cứu</h3>
+              <div class="world-media image-mask-reveal">
+                <img src="assets/images/world-university.svg" alt="Không gian giảng đường và thư viện đại học" loading="lazy" />
+              </div>
+              <div class="world-pillars">
+                <div class="world-pill">Khuôn viên đại học</div>
+                <div class="world-pill">Giảng đường</div>
+                <div class="world-pill">Thư viện</div>
+                <div class="world-pill">Môi trường nghiên cứu</div>
+              </div>
+            </article>
+
+            <article class="world-card world-card--b tilt-3d" id="world-card-b" tabindex="0">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="eyebrow" style="margin-bottom: 0; color: var(--champagne);">WORLD B · THỰC TIỄN</span>
+                <span class="world-tag">Nghề nghiệp</span>
+              </div>
+              <h3 class="display-md">Xưởng nghề & công việc thật</h3>
+              <div class="world-media image-mask-reveal">
+                <img src="assets/images/world-craft.svg" alt="Xưởng thực hành và không gian đào tạo nghề" loading="lazy" />
+              </div>
+              <div class="world-pillars">
+                <div class="world-pill">Xưởng thực hành</div>
+                <div class="world-pill">Đào tạo nghề</div>
+                <div class="world-pill">Làm việc thực tế</div>
+                <div class="world-pill">Rèn kỹ năng</div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Merged Unified View (Shown when Hợp nhất 2 thế giới is clicked) -->
+          <div class="s3-unified-card" id="s3-unified-card" hidden>
+            <div class="s3-unified-grid">
+              <div class="s3-unified-side">
+                <span class="eyebrow" style="margin-bottom: 0.35rem;">WORLD A · TRI THỨC HỆ THỐNG</span>
+                <p>Nghiên cứu nguyên lý, tư duy phản biện, làm chủ chuyên môn hàn lâm.</p>
+              </div>
+              <div class="s3-unified-center">
+                <span class="s3-bridge-badge">GIAO THOA</span>
+                <strong style="font-family: var(--font-display); font-size: 1.45rem;">Cùng tạo giá trị thật</strong>
+                <span style="font-size: 0.92rem; opacity: 0.88;">Xã hội cần cả người phát minh lẫn người thực thi.</span>
+              </div>
+              <div class="s3-unified-side">
+                <span class="eyebrow" style="margin-bottom: 0.35rem; color: var(--champagne);">WORLD B · KỸ NĂNG THỰC CHIẾN</span>
+                <p>Chế tác sản phẩm, giải quyết bài toán thực tế, thích nghi nhanh với thị trường.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="s3-merge-banner" id="s3-merge-banner">
+            <div>
+              <span style="font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.16em; color: var(--champagne); text-transform: uppercase;">Câu hỏi mở ra</span>
+              <p class="display-md" style="margin-top: 0.2rem;">“Liệu ai sẽ có tương lai tốt hơn?”</p>
+            </div>
+            <p id="s3-synthesis-copy" style="max-width: 44ch; font-size: 0.98rem; color: var(--milk-tea);">
+              Nhấn từng thế giới để khám phá, rồi bấm <strong>Hợp nhất 2 thế giới</strong> để nối cầu 3D giữa hai con đường.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 04 – THE VALUE OF UNIVERSITY -->
+    <section class="scene scene--light scene--cream-backdrop" id="scene-04" data-scene-index="3" data-theme="light" data-title="The Value of University">
+      <div class="scene-inner">
+        <div class="s4-grid">
+          <div>
+            <p class="eyebrow">Phân cảnh 04 · Nhìn nhận công bằng</p>
+            <h2 class="display-lg">Giá trị thật sự của đại học</h2>
+            <p class="lead-copy" style="margin-top: 0.85rem;">
+              Nói đại học không phải lối đi duy nhất <strong>không có nghĩa là chê đại học</strong>. Với nhiều ngành nghề, giảng đường vẫn là bệ phóng vững chắc nhất.
+            </p>
+
+            <div class="s4-hotspot-list" role="tablist" aria-label="Bốn giá trị của giáo dục đại học">
+              <button type="button" class="s4-hotspot-btn is-active" data-uni-zone="0" role="tab" aria-selected="true">
+                <span class="s4-hotspot-num">01 / KIẾN THỨC</span>
+                <strong>Kiến thức chuyên sâu</strong>
+              </button>
+              <button type="button" class="s4-hotspot-btn" data-uni-zone="1" role="tab" aria-selected="false">
+                <span class="s4-hotspot-num">02 / TƯ DUY</span>
+                <strong>Phát triển tư duy</strong>
+              </button>
+              <button type="button" class="s4-hotspot-btn" data-uni-zone="2" role="tab" aria-selected="false">
+                <span class="s4-hotspot-num">03 / CƠ HỘI</span>
+                <strong>Mở rộng cơ hội nghề nghiệp</strong>
+              </button>
+              <button type="button" class="s4-hotspot-btn" data-uni-zone="3" role="tab" aria-selected="false">
+                <span class="s4-hotspot-num">04 / MÔI TRƯỜNG</span>
+                <strong>Môi trường phát triển</strong>
+              </button>
+            </div>
+          </div>
+
+          <article class="card-light s4-detail-panel tilt-3d" id="s4-detail-panel">
+            <div class="s4-detail-media image-mask-reveal">
+              <img id="s4-zone-img" src="assets/images/uni-zone-1-knowledge.svg" alt="Kiến thức chuyên sâu tại thư viện đại học" loading="lazy" />
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="eyebrow" style="margin-bottom: 0;" id="s4-zone-tag">01 · KIẾN THỨC CHUYÊN SÂU</span>
+              <span style="font-family: var(--font-mono); font-size: 0.76rem; opacity: 0.68;">Minh họa 3D</span>
+            </div>
+            <h3 class="display-md" id="s4-zone-title">Nền tảng học thuật bài bản</h3>
+            <p id="s4-zone-body" class="card-lead">
+              Trang bị kiến thức gốc rễ và có hệ thống — điều bắt buộc với ngành y, luật, kỹ thuật cao hay nghiên cứu khoa học.
+            </p>
+            <div class="s4-evidence-box" id="s4-zone-evidence">
+              <strong>Ví dụ:</strong> Bác sĩ hay kỹ sư cầu đường cần nhiều năm đào tạo chuẩn mực và thực hành phòng lab.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 05 – BEYOND UNIVERSITY -->
+    <section class="scene scene--light scene--light-backdrop" id="scene-05" data-scene-index="4" data-theme="light" data-title="Beyond University">
+      <div class="scene-inner">
+        <div class="s5-layout">
+          <div class="s5-isometric-hud">
+            <p class="eyebrow">Phân cảnh 05 · Không gian 3D Isometric</p>
+            <h2 class="display-lg">Những ngã rẽ khác ngoài giảng đường</h2>
+            <p class="lead-copy">
+              Chọn từng đảo mô hình 3D để khám phá bốn hướng đi thực tế cùng ưu điểm và thử thách đi kèm.
+            </p>
+
+            <div class="s5-branch-tabs" role="tablist" aria-label="Bốn con đường ngoài đại học">
+              <button type="button" class="branch-tab is-active" data-branch="0" role="tab" aria-selected="true">
+                <span class="branch-tab__idx">NHÁNH 01</span>
+                <span class="branch-tab__name">Giáo dục nghề nghiệp</span>
+              </button>
+              <button type="button" class="branch-tab" data-branch="1" role="tab" aria-selected="false">
+                <span class="branch-tab__idx">NHÁNH 02</span>
+                <span class="branch-tab__name">Tự học & đào tạo chuyên môn</span>
+              </button>
+              <button type="button" class="branch-tab" data-branch="2" role="tab" aria-selected="false">
+                <span class="branch-tab__idx">NHÁNH 03</span>
+                <span class="branch-tab__name">Khởi nghiệp & kinh doanh</span>
+              </button>
+              <button type="button" class="branch-tab" data-branch="3" role="tab" aria-selected="false">
+                <span class="branch-tab__idx">NHÁNH 04</span>
+                <span class="branch-tab__name">Đi làm & tích lũy kinh nghiệm</span>
+              </button>
+            </div>
+          </div>
+
+          <article class="card-light s5-showcase-card tilt-3d" id="s5-showcase-card">
+            <div class="s5-image-frame image-mask-reveal">
+              <img id="s5-branch-img" src="assets/images/branch-vocational.jpg" alt="Giáo dục nghề nghiệp thực hành" loading="lazy" />
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+              <span class="eyebrow" style="margin-bottom: 0;" id="s5-branch-kicker">NHÁNH 01 · GIÁO DỤC NGHỀ NGHIỆP</span>
+              <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--caramel);">Isometric 3D</span>
+            </div>
+            <h3 class="display-md" id="s5-branch-title">Tay nghề vững, vào nghề sớm</h3>
+            <p id="s5-branch-desc" class="card-lead">
+              Cao đẳng nghề, trung cấp kỹ thuật chú trọng thực hành trực tiếp: cơ khí, điện tự động, thiết kế, ẩm thực, điều dưỡng.
+            </p>
+            <div class="s5-pros-cons">
+              <div class="s5-box s5-box--pros">
+                <strong style="display: block; margin-bottom: 0.25rem;">Ưu điểm</strong>
+                <span id="s5-branch-pros">Thời gian ngắn, chi phí nhẹ, sớm có thu nhập và tay nghề thật.</span>
+              </div>
+              <div class="s5-box s5-box--challenge">
+                <strong style="display: block; margin-bottom: 0.25rem;">Thách thức</strong>
+                <span id="s5-branch-challenge">Vẫn còn định kiến xã hội và đòi hỏi tự cập nhật công nghệ liên tục.</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 06 – WHAT DEFINES SUCCESS? -->
+    <section class="scene scene--dark scene--dark-backdrop" id="scene-06" data-scene-index="5" data-theme="dark" data-title="What Defines Success?">
+      <div class="scene-inner">
+        <div class="kinetic-ribbon" aria-hidden="true" style="margin-bottom: 1rem;">
+          <div class="kinetic-ribbon-track">
+            <span>NĂNG LỰC</span><span>✦</span>
+            <span>SỰ PHÙ HỢP</span><span>✦</span>
+            <span>TINH THẦN HỌC HỎI</span><span>✦</span>
+            <span>SỰ KIÊN TRÌ</span><span>✦</span>
+            <span>NĂNG LỰC</span><span>✦</span>
+            <span>SỰ PHÙ HỢP</span><span>✦</span>
+            <span>TINH THẦN HỌC HỎI</span><span>✦</span>
+            <span>SỰ KIÊN TRÌ</span><span>✦</span>
+          </div>
+        </div>
+
+        <div class="s6-layout">
+          <div class="s6-text-panel">
+            <p class="eyebrow">Phân cảnh 06 · Thước đo thật sự</p>
+            <h2 class="display-lg">Điều gì thực sự quyết định tương lai?</h2>
+            <p class="lead-copy" style="margin-top: 0.85rem; color: var(--milk-tea);">
+              Tấm bằng chỉ là điểm khởi đầu. Đường dài phía trước được quyết định bởi 4 trụ cột quanh trục bản thân.
+            </p>
+            <div class="card-dark" style="margin-top: 1.2rem; padding: 1.35rem;" id="s6-focus-panel">
+              <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--burnt-orange); letter-spacing: 0.14em;" id="s6-focus-kicker">TRỤ CỘT 01 · ĐANG CHIẾU SÁNG 3D</span>
+              <h3 class="display-md" style="margin-top: 0.3rem;" id="s6-focus-title">NĂNG LỰC — Giải quyết việc thật</h3>
+              <p class="card-lead" style="margin-top: 0.45rem; color: var(--milk-tea);" id="s6-focus-body">
+                Xã hội cần giá trị và năng lực làm việc thực chất, không chỉ nhìn vào tên trường trên bằng cấp.
+              </p>
+            </div>
+          </div>
+
+          <div class="s6-pillars">
+            <button type="button" class="pillar-card tilt-3d is-active" data-pillar="0">
+              <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--burnt-orange);">01 / CỐT LÕI</span>
+              <h3 class="pillar-title">NĂNG LỰC</h3>
+              <p class="pillar-desc">Biến kiến thức thành kết quả cụ thể.</p>
+            </button>
+
+            <button type="button" class="pillar-card tilt-3d" data-pillar="1">
+              <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--burnt-orange);">02 / BẢN SẮC</span>
+              <h3 class="pillar-title">SỰ PHÙ HỢP</h3>
+              <p class="pillar-desc">Chọn đúng môi trường hợp sở trường.</p>
+            </button>
+
+            <button type="button" class="pillar-card tilt-3d" data-pillar="2">
+              <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--burnt-orange);">03 / TIẾN HÓA</span>
+              <h3 class="pillar-title">TINH THẦN HỌC HỎI</h3>
+              <p class="pillar-desc">Không ngừng học mới mỗi ngày.</p>
+            </button>
+
+            <button type="button" class="pillar-card tilt-3d" data-pillar="3">
+              <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--burnt-orange);">04 / BẢN LĨNH</span>
+              <h3 class="pillar-title">SỰ KIÊN TRÌ</h3>
+              <p class="pillar-desc">Bền bỉ qua những vấp ngã đầu đời.</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 07 – THE DEBATE -->
+    <section class="scene scene--light scene--cream-backdrop" id="scene-07" data-scene-index="6" data-theme="light" data-title="The Debate">
+      <div class="scene-inner">
+        <div class="s7-wrapper">
+          <div>
+            <p class="eyebrow">Phân cảnh 07 · Phản biện hai chiều</p>
+            <h2 class="display-lg">Nhìn thẳng vào cả hai phía của vấn đề</h2>
+          </div>
+
+          <div class="s7-debate-grid">
+            <article class="debate-side debate-side--a is-active" id="debate-side-a" tabindex="0">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="eyebrow" style="margin-bottom: 0;">GÓC NHÌN A</span>
+                <span style="font-family: var(--font-mono); font-size: 0.76rem; opacity: 0.72;">Vai trò đại học</span>
+              </div>
+              <h3 class="display-md">“Đại học là con đường cần thiết để có tương lai tốt đẹp.”</h3>
+              <ul class="debate-points">
+                <li>Kiến thức nền tảng sâu, phương pháp nghiên cứu bài bản.</li>
+                <li>Cần thiết với các ngành chuyên môn chuẩn mực cao.</li>
+              </ul>
+              <p class="debate-rebuttal" style="color: var(--caramel);">
+                <strong>Phản biện:</strong> Vào đại học mà học đối phó thì vẫn khó phát triển.
+              </p>
+            </article>
+
+            <article class="debate-side debate-side--b" id="debate-side-b" tabindex="0">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="eyebrow" style="margin-bottom: 0; color: var(--champagne);">GÓC NHÌN B</span>
+                <span style="font-family: var(--font-mono); font-size: 0.76rem; opacity: 0.72;">Nhiều lối rẽ khác</span>
+              </div>
+              <h3 class="display-md">“Đại học không phải con đường duy nhất để thành công.”</h3>
+              <ul class="debate-points">
+                <li>Học nghề, tự học, đi làm sớm giúp tích lũy thực tế nhanh.</li>
+                <li>Nhiều ngành sáng tạo và kỹ thuật đánh giá cao sản phẩm thật.</li>
+              </ul>
+              <p class="debate-rebuttal" style="color: var(--champagne);">
+                <strong>Phản biện:</strong> Không học đại học không có nghĩa là nhàn — cần kỷ luật tự học cao hơn.
+              </p>
+            </article>
+          </div>
+
+          <div class="s7-synthesis" id="s7-synthesis">
+            <div>
+              <span style="font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.16em; color: var(--burnt-orange); text-transform: uppercase;">Kết luận phản biện</span>
+              <p class="display-md" style="margin-top: 0.25rem;">
+                “Đại học có giá trị quan trọng nhưng không thể được xem là thước đo duy nhất để đánh giá năng lực và tương lai của một con người.”
+              </p>
+            </div>
+            <div style="font-size: 0.98rem; color: var(--milk-tea);" id="s7-analysis-box">
+              <strong>Đang xem — Góc nhìn A:</strong> Giảng đường giúp đi sâu và đi chắc, nhưng không tự bảo đảm thành công nếu thiếu nỗ lực.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 08 – YOUR CHOICE -->
+    <section class="scene scene--light scene--light-backdrop" id="scene-08" data-scene-index="7" data-theme="light" data-title="Your Choice">
+      <div class="scene-inner">
+        <div class="s8-layout">
+          <div>
+            <p class="eyebrow">Phân cảnh 08 · Trải nghiệm lựa chọn</p>
+            <h2 class="display-lg">Còn bạn thì sao?</h2>
+            <p class="lead-copy" style="margin-top: 0.65rem;">
+              Chọn yếu tố gần nhất với bản thân để nhận câu hỏi gợi mở — không có đáp án đúng cho tất cả mọi người.
+            </p>
+
+            <div class="s8-selector-groups" style="margin-top: 1.15rem;">
+              <div class="choice-group">
+                <div class="choice-group__title">1. Sở thích</div>
+                <div class="choice-options" data-choice-group="interest">
+                  <button type="button" class="choice-chip is-selected" data-val="research">Nghiên cứu & đọc sâu</button>
+                  <button type="button" class="choice-chip" data-val="craft">Thực hành, tạo sản phẩm</button>
+                  <button type="button" class="choice-chip" data-val="business">Giao tiếp & kinh doanh</button>
+                </div>
+              </div>
+
+              <div class="choice-group">
+                <div class="choice-group__title">2. Năng lực</div>
+                <div class="choice-options" data-choice-group="strength">
+                  <button type="button" class="choice-chip is-selected" data-val="academic">Học thuật & thi cử ổn</button>
+                  <button type="button" class="choice-chip" data-val="hands-on">Nhạy bén kỹ năng tay nghề</button>
+                  <button type="button" class="choice-chip" data-val="self-driven">Tự học & thích ứng nhanh</button>
+                </div>
+              </div>
+
+              <div class="choice-group">
+                <div class="choice-group__title">3. Điều kiện gia đình</div>
+                <div class="choice-options" data-choice-group="family">
+                  <button type="button" class="choice-chip is-selected" data-val="supportive">Đầu tư dài hạn 4–6 năm</button>
+                  <button type="button" class="choice-chip" data-val="balanced">Vừa học vừa tự lập dần</button>
+                  <button type="button" class="choice-chip" data-val="urgent">Cần sớm có thu nhập</button>
+                </div>
+              </div>
+
+              <div class="choice-group">
+                <div class="choice-group__title">4. Mục tiêu nghề nghiệp</div>
+                <div class="choice-options" data-choice-group="goal">
+                  <button type="button" class="choice-chip is-selected" data-val="specialist">Ngành cần bằng chuyên môn</button>
+                  <button type="button" class="choice-chip" data-val="artisan">Chuyên viên kỹ thuật / nghề</button>
+                  <button type="button" class="choice-chip" data-val="founder">Tự xây dựng dự án riêng</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="card-light s8-compass-result">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="eyebrow" style="margin-bottom: 0;">LA BÀN ĐỊNH HƯỚNG</span>
+              <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--caramel);">Tự chiêm nghiệm</span>
+            </div>
+            <h3 class="display-md" id="s8-profile-heading">Góc nhìn gợi mở dành cho bạn</h3>
+            <p id="s8-profile-summary" class="card-lead"></p>
+
+            <div class="s8-reflection-questions" id="s8-reflection-questions"></div>
+
+            <div>
+              <label for="s8-note-input" style="display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.35rem;">Ghi nhanh suy nghĩ của bạn:</label>
+              <textarea id="s8-note-input" class="s8-personal-note" placeholder="Ví dụ: Năm lớp 11 này mình muốn thử tìm hiểu thêm về..."></textarea>
+            </div>
+
+            <div style="padding: 1.05rem 1.2rem; border-radius: var(--radius-md); background: var(--dark-cocoa); color: var(--warm-white);">
+              <p style="font-family: var(--font-display); font-size: 1.4rem; font-style: italic; line-height: 1.32;">
+                “Điều quan trọng là hiểu bản thân và chịu trách nhiệm với lựa chọn của mình.”
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 09 – THE FINAL MESSAGE -->
+    <section class="scene scene--dark scene--dark-backdrop" id="scene-09" data-scene-index="8" data-theme="dark" data-title="The Final Message">
+      <div class="scene-inner">
+        <div class="s9-centerpiece">
+          <p class="eyebrow">Phân cảnh 09 · Lời kết</p>
+          <h2 class="display-xl" style="color: var(--warm-white);">
+            YOUR FUTURE. <span style="color: var(--champagne);">YOUR JOURNEY.</span>
+          </h2>
+          <p class="s9-quote">
+            “Đại học không phải con đường duy nhất để kiến tạo tương lai, nhưng học tập và nỗ lực không ngừng là hành trang không thể thiếu trên mọi con đường.”
+          </p>
+
+          <div class="card-dark s9-qa-box">
+            <div>
+              <span style="font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.15em; color: var(--burnt-orange); text-transform: uppercase;">Giao lưu cùng cả lớp</span>
+              <p style="margin-top: 0.4rem; font-size: 1.05rem; color: var(--milk-tea);" id="s9-qa-prompt">
+                “Nếu không bị áp lực so sánh với bạn bè, sau lớp 12 bạn muốn thử con đường nào đầu tiên — và vì sao?”
+              </p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.6rem;">
+              <button type="button" class="btn-primary" id="btn-s9-next-qa">
+                <i data-lucide="message-circle"></i>
+                <span>Đổi câu hỏi giao lưu</span>
+              </button>
+              <button type="button" class="btn-outline-light" data-goto-scene="0">
+                <i data-lucide="rotate-ccw"></i>
+                <span>Quay lại đầu bài</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="s9-thanks">CẢM ƠN THẦY CÔ VÀ CÁC BẠN ĐÃ LẮNG NGHE!</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

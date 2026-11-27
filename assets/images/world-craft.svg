@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Xưởng thực hành và không gian rèn luyện kỹ năng thực tế">
+  <defs>
+    <linearGradient id="bgDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2B1E18"/>
+      <stop offset="55%" stop-color="#49372F"/>
+      <stop offset="100%" stop-color="#7B5542"/>
+    </linearGradient>
+    <radialGradient id="amberGlow" cx="0.68" cy="0.32" r="0.55">
+      <stop offset="0%" stop-color="#D88B61" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#A87955" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#2B1E18" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#bgDark)"/>
+  <rect width="960" height="540" fill="url(#amberGlow)"/>
+  <!-- Industrial Skylight Grid -->
+  <g stroke="#E8C9A5" stroke-opacity="0.18" stroke-width="3">
+    <line x1="120" y1="0" x2="120" y2="380"/>
+    <line x1="300" y1="0" x2="300" y2="380"/>
+    <line x1="480" y1="0" x2="480" y2="380"/>
+    <line x1="660" y1="0" x2="660" y2="380"/>
+    <line x1="840" y1="0" x2="840" y2="380"/>
+    <line x1="0" y1="120" x2="960" y2="120"/>
+    <line x1="0" y1="240" x2="960" y2="240"/>
+  </g>
+  <!-- Precision Blueprint Wall Panel -->
+  <rect x="90" y="95" width="330" height="210" rx="12" fill="#231813" stroke="#A87955" stroke-width="2"/>
+  <circle cx="215" cy="200" r="64" fill="none" stroke="#D88B61" stroke-width="2" stroke-dasharray="8 6"/>
+  <circle cx="215" cy="200" r="34" fill="none" stroke="#E8C9A5" stroke-width="2"/>
+  <line x1="130" y1="200" x2="380" y2="200" stroke="#E8C9A5" stroke-opacity="0.35"/>
+  <line x1="215" y1="115" x2="215" y2="285" stroke="#E8C9A5" stroke-opacity="0.35"/>
+  <!-- Robotic / Craft Arm Silhouette -->
+  <g stroke="#E8C9A5" stroke-width="10" stroke-linecap="round" fill="none">
+    <path d="M680 390 L640 270 L535 215 L485 250"/>
+  </g>
+  <circle cx="640" cy="270" r="14" fill="#D88B61"/>
+  <circle cx="535" cy="215" r="12" fill="#FFFDF8"/>
+  <!-- Heavy Timber Workbench -->
+  <rect x="70" y="385" width="820" height="28" rx="6" fill="#A87955"/>
+  <rect x="70" y="413" width="820" height="127" fill="#241914"/>
+  <!-- Hanging Studio Lights -->
+  <line x1="255" y1="0" x2="255" y2="62" stroke="#E8C9A5" stroke-width="2"/>
+  <path d="M225 62 L285 62 L298 92 L212 92 Z" fill="#D88B61"/>
+  <line x1="650" y1="0" x2="650" y2="75" stroke="#E8C9A5" stroke-width="2"/>
+  <path d="M620 75 L680 75 L694 105 L606 105 Z" fill="#D88B61"/>
+  <!-- Warm Sparks / Precision Particles -->
+  <g fill="#FFFDF8" opacity="0.85">
+    <circle cx="485" cy="252" r="4"/>
+    <circle cx="468" cy="268" r="2.5" fill="#D88B61"/>
+    <circle cx="502" cy="274" r="3" fill="#E8C9A5"/>
+    <circle cx="476" cy="288" r="2" fill="#D88B61"/>
+  </g>
+</svg>

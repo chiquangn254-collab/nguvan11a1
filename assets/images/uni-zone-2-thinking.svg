@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Phát triển tư duy phản biện và phương pháp phân tích">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5EBDD"/>
+      <stop offset="50%" stop-color="#E8C9A5"/>
+      <stop offset="100%" stop-color="#D88B61"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg2)"/>
+  <!-- Amphitheater Curves -->
+  <g fill="none" stroke="#49372F" stroke-opacity="0.22" stroke-width="14">
+    <path d="M120 460 Q480 340 840 460"/>
+    <path d="M180 410 Q480 310 780 410"/>
+    <path d="M240 360 Q480 280 720 360"/>
+  </g>
+  <!-- Interlocking Thought Prisms & Light Nodes -->
+  <polygon points="480,85 605,220 480,355 355,220" fill="#FFFDF8" fill-opacity="0.78" stroke="#49372F" stroke-width="4"/>
+  <polygon points="480,125 565,220 480,315 395,220" fill="#D88B61" fill-opacity="0.45"/>
+  <circle cx="480" cy="220" r="34" fill="#49372F"/>
+  <circle cx="480" cy="220" r="14" fill="#FFFDF8"/>
+  <!-- Connecting Logic Orbit Lines -->
+  <ellipse cx="480" cy="220" rx="220" ry="72" fill="none" stroke="#49372F" stroke-width="3" stroke-dasharray="10 8" transform="rotate(-16 480 220)"/>
+  <ellipse cx="480" cy="220" rx="220" ry="72" fill="none" stroke="#A87955" stroke-width="3" transform="rotate(16 480 220)"/>
+  <!-- Orbiting Insight Nodes -->
+  <circle cx="275" cy="278" r="16" fill="#49372F"/>
+  <circle cx="685" cy="162" r="16" fill="#FFFDF8" stroke="#49372F" stroke-width="4"/>
+  <circle cx="275" cy="162" r="14" fill="#D88B61"/>
+  <circle cx="685" cy="278" r="14" fill="#A87955"/>
+</svg>

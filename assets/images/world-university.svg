@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Không gian giảng đường và thư viện đại học tràn ngập ánh sáng">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="48%" stop-color="#F5EBDD"/>
+      <stop offset="100%" stop-color="#E8C9A5"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#D88B61" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6B4F43"/>
+      <stop offset="100%" stop-color="#49372F"/>
+    </linearGradient>
+    <linearGradient id="caramel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D88B61"/>
+      <stop offset="100%" stop-color="#A87955"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#sky)"/>
+  <!-- Distant colonnade -->
+  <g fill="#E8C9A5" opacity="0.55">
+    <rect x="80" y="90" width="38" height="330" rx="4"/>
+    <rect x="210" y="90" width="38" height="330" rx="4"/>
+    <rect x="340" y="90" width="38" height="330" rx="4"/>
+    <rect x="580" y="90" width="38" height="330" rx="4"/>
+    <rect x="710" y="90" width="38" height="330" rx="4"/>
+    <rect x="840" y="90" width="38" height="330" rx="4"/>
+  </g>
+  <!-- Grand Cathedral Library Arches -->
+  <path d="M0 540 L0 120 Q240 -20 480 120 Q720 -20 960 120 L960 540 Z" fill="none" stroke="#A87955" stroke-width="14" opacity="0.4"/>
+  <path d="M90 430 L90 190 A150 150 0 0 1 390 190 L390 430 Z" fill="#FFFDF8" opacity="0.52"/>
+  <path d="M570 430 L570 190 A150 150 0 0 1 870 190 L870 430 Z" fill="#FFFDF8" opacity="0.52"/>
+  <!-- Tall Timber Bookshelf Towers -->
+  <rect x="395" y="75" width="170" height="355" rx="8" fill="url(#wood)"/>
+  <g fill="#E8C9A5" opacity="0.72">
+    <rect x="415" y="105" width="130" height="8" rx="3"/>
+    <rect x="415" y="155" width="130" height="8" rx="3"/>
+    <rect x="415" y="205" width="130" height="8" rx="3"/>
+    <rect x="415" y="255" width="130" height="8" rx="3"/>
+    <rect x="415" y="305" width="130" height="8" rx="3"/>
+  </g>
+  <!-- Books -->
+  <g>
+    <rect x="422" y="84" width="12" height="21" fill="#D88B61"/>
+    <rect x="437" y="82" width="14" height="23" fill="#FFFDF8"/>
+    <rect x="454" y="86" width="11" height="19" fill="#A87955"/>
+    <rect x="470" y="83" width="16" height="22" fill="#E8C9A5"/>
+    <rect x="492" y="85" width="13" height="20" fill="#D88B61"/>
+    <rect x="422" y="134" width="16" height="21" fill="#A87955"/>
+    <rect x="442" y="132" width="12" height="23" fill="#D88B61"/>
+    <rect x="460" y="135" width="18" height="20" fill="#FFFDF8"/>
+    <rect x="485" y="133" width="14" height="22" fill="#E8C9A5"/>
+  </g>
+  <!-- Volumetric Light Rays -->
+  <polygon points="150,0 370,0 640,540 280,540" fill="url(#beam)"/>
+  <polygon points="560,0 780,0 960,460 660,540" fill="url(#beam)" opacity="0.7"/>
+  <!-- Study Floor & Perspective -->
+  <rect x="0" y="425" width="960" height="115" fill="#49372F"/>
+  <polygon points="0,425 960,425 960,445 0,445" fill="#A87955" opacity="0.5"/>
+  <!-- Reading Desk & Lamp -->
+  <rect x="170" y="370" width="240" height="16" rx="6" fill="url(#caramel)"/>
+  <rect x="195" y="386" width="14" height="54" fill="#49372F"/>
+  <rect x="372" y="386" width="14" height="54" fill="#49372F"/>
+  <rect x="610" y="370" width="210" height="16" rx="6" fill="url(#caramel)"/>
+  <rect x="630" y="386" width="14" height="54" fill="#49372F"/>
+  <rect x="786" y="386" width="14" height="54" fill="#49372F"/>
+  <!-- Warm Desk Globes -->
+  <circle cx="290" cy="348" r="14" fill="#FFFDF8"/>
+  <circle cx="290" cy="348" r="28" fill="#D88B61" opacity="0.22"/>
+  <circle cx="715" cy="348" r="14" fill="#FFFDF8"/>
+  <circle cx="715" cy="348" r="28" fill="#D88B61" opacity="0.22"/>
+</svg>
